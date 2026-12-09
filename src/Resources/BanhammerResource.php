@@ -94,7 +94,7 @@ class BanhammerResource extends Resource
             ])
             ->filters([
                 Filter::make('expired_at')
-                    ->schema([
+                    ->form([
                         DatePicker::make('unbanned_at'),
                     ])
                     ->query(function (Builder $query, array $data) {
@@ -103,7 +103,7 @@ class BanhammerResource extends Resource
                                 fn (Builder $query, $date): Builder => $query->whereDate('expired_at', '=', $date));
                     }),
                 Filter::make('created_at')
-                    ->schema([
+                    ->form([
                         DatePicker::make('banned_at'),
                     ])
                     ->query(function (Builder $query, array $data) {
