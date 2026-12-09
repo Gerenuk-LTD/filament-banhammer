@@ -78,7 +78,7 @@ return [
             /*
              * The title of the ban action.
              */
-            'label' => 'ban',
+            'label' => 'Ban',
 
             /*
              * The colour of the ban action.
@@ -141,7 +141,7 @@ return [
             /*
              * The title of the edit ban action.
              */
-            'label' => 'edit ban',
+            'label' => 'Edit ban',
 
             /*
              * The colour of the edit ban action.
@@ -204,7 +204,7 @@ return [
             /*
              * The title of the unban action.
              */
-            'label' => 'unban',
+            'label' => 'Unban',
 
             /*
              * The colour of the unban action.
@@ -267,7 +267,7 @@ return [
             /*
              * The title of the ban bulk action.
              */
-            'label' => 'ban',
+            'label' => 'Ban',
 
             /*
              * The colour of the ban bulk action.
@@ -330,7 +330,7 @@ return [
             /*
              * The title of the edit ban bulk action.
              */
-            'label' => 'edit ban',
+            'label' => 'Edit ban',
 
             /*
              * The colour of the edit ban bulk action.
@@ -393,7 +393,7 @@ return [
             /*
              * The title of the unban bulk action.
              */
-            'label' => 'unban',
+            'label' => 'Unban',
 
             /*
              * The colour of the unban bulk action.
@@ -452,7 +452,7 @@ return [
          * Options for the ban IP action.
          */
         'ban_ip' => [
-            'label' => 'ban IP',
+            'label' => 'Ban IP',
             'colour' => 'danger',
             'icon' => 'heroicon-o-signal-slash',
             'require_confirmation' => false,

@@ -38,6 +38,8 @@ class BanAction extends Action
 
         $this->authorize(fn (Model $record) => get_authorization_response(config('filament-banhammer.authorization.ban'), $record));
 
+        $this->visible(fn (Model $record): bool => ! method_exists($record, 'isBanned') || ! $record->isBanned());
+
         $this->schema($this->getFormSchema());
 
         $this->action(function (): void {

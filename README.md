@@ -117,7 +117,7 @@ return [
     // and `ban_ip` all share this shape — here's `ban`:
     'actions' => [
         'ban' => [
-            'label' => 'ban',
+            'label' => 'Ban',
             'colour' => 'warning',
             'icon' => 'heroicon-o-no-symbol',
             'require_confirmation' => true,
