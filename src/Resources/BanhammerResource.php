@@ -75,7 +75,8 @@ class BanhammerResource extends Resource
                     ->label('Banned by')
                     ->searchable()
                     ->formatStateUsing(function ($record) {
-                        return $record->createdBy?->name ?? '-';
+                        // mchev's morphTo('created_by') stores an eager-loaded result under that name, not createdBy.
+                        return ($record->getRelationValue('created_by') ?? $record->createdBy)?->name ?? '-';
                     }),
                 TextColumn::make('comment')
                     ->searchable()

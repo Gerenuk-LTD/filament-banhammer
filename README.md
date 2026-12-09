@@ -1,4 +1,4 @@
-<img src="https://banners.beyondco.de/Filament%20Banhammer.png?theme=light&packageManager=composer+require&packageName=gerenuk%2Ffilament-banhammer&pattern=brickWall&style=style_1&description=Ban+resources+in+your+Filament+project&md=1&showWatermark=0&fontSize=100px&images=ban" alt="Project banner">
+<img src="https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/cover.png" alt="Filament Banhammer">
 
 # Filament Banhammer
 
@@ -26,13 +26,6 @@ This package uses [mchev/banhammer](https://github.com/mchev/banhammer) to add m
     - [Country Blocking](#country-blocking)
 5. [Testing](#testing)
 6. [Screenshots](#screenshots)
-    - [Resource](#resource)
-    - [Ban Action](#ban-action)
-    - [Ban Bulk Action](#ban-bulk-action)
-    - [Ban Modal](#ban-modal)
-    - [Unban Action](#unban)
-    - [Unban Bulk Action](#unban-bulk)
-    - [Unban Modal](#unban-modal)
 7. [Changelog](#changelog)
 8. [Contributing](#contributing)
 9. [Security Vulnerabilities](#security-vulnerabilities)
@@ -308,33 +301,29 @@ composer test
 
 ## Screenshots
 
-### Resource
+### Users Table
 
-![Ban Resource](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/ban-resource.png)
-
-### Ban Action
-
-![Ban Action](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/ban-action.png)
-
-### Ban Bulk Action
-
-![Ban Bulk Action](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/ban-bulk-action.png)
+![Users Table](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/users-table.png)
 
 ### Ban Modal
 
 ![Ban Modal](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/ban-modal.png)
 
-### Unban Action
+### Ban Bulk Action
 
-![Unban Action](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/unban-action.png)
-
-### Unban Bulk Action
-
-![Unban Bulk Action](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/unban-bulk-action.png)
+![Ban Bulk Action](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/ban-bulk.png)
 
 ### Unban Modal
 
 ![Unban Modal](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/unban-modal.png)
+
+### Bans Resource
+
+![Bans Resource](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/bans-list.png)
+
+### Ban IP
+
+![Ban IP](https://raw.githubusercontent.com/Gerenuk-LTD/filament-banhammer/main/screenshots/ban-ip.png)
 
 ## Changelog
 
