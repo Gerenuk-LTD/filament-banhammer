@@ -26,6 +26,7 @@ it('still allows a different action not covered by the policy', function () {
     Gate::policy(User::class, UserBanPolicy::class);
 
     $user = User::create(['name' => 'Alice']);
+    $user->ban();
 
     Livewire::test(ListUsers::class)
         ->assertTableActionVisible('unban', $user);

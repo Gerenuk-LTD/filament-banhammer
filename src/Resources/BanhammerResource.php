@@ -23,6 +23,8 @@ use Gerenuk\FilamentBanhammer\Resources\Actions\UnbanAction;
 use Gerenuk\FilamentBanhammer\Resources\Actions\UnbanBulkAction;
 use Gerenuk\FilamentBanhammer\Resources\BanhammerResource\Pages;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Str;
 
 class BanhammerResource extends Resource
 {
@@ -54,6 +56,10 @@ class BanhammerResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('bannable_type')
                     ->label('Type')
+                    ->default('IP address')
+                    ->formatStateUsing(fn (string $state): string => $state === 'IP address'
+                        ? $state
+                        : Str::headline(class_basename(Relation::getMorphedModel($state) ?? $state)))
                     ->toggleable(),
                 TextColumn::make('bannable')
                     ->label('Name')
@@ -62,13 +68,15 @@ class BanhammerResource extends Resource
                         return $record->bannable?->getFilamentBanhammerTitleAttribute() ?? '-';
                     }),
                 TextColumn::make('ip')
+                    ->label('IP address')
                     ->searchable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(),
                 TextColumn::make('created_by_id')
                     ->label('Banned by')
                     ->searchable()
                     ->formatStateUsing(function ($record) {
-                        return $record->createdBy?->name ?? '-';
+                        // mchev's morphTo('created_by') stores an eager-loaded result under that name, not createdBy.
+                        return ($record->getRelationValue('created_by') ?? $record->createdBy)?->name ?? '-';
                     }),
                 TextColumn::make('comment')
                     ->searchable()
@@ -86,7 +94,7 @@ class BanhammerResource extends Resource
             ])
             ->filters([
                 Filter::make('expired_at')
-                    ->schema([
+                    ->form([
                         DatePicker::make('unbanned_at'),
                     ])
                     ->query(function (Builder $query, array $data) {
@@ -95,7 +103,7 @@ class BanhammerResource extends Resource
                                 fn (Builder $query, $date): Builder => $query->whereDate('expired_at', '=', $date));
                     }),
                 Filter::make('created_at')
-                    ->schema([
+                    ->form([
                         DatePicker::make('banned_at'),
                     ])
                     ->query(function (Builder $query, array $data) {

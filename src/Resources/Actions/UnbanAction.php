@@ -35,6 +35,9 @@ class UnbanAction extends Action
 
         $this->authorize(fn (Model $record) => get_authorization_response(config('filament-banhammer.authorization.unban'), $record));
 
+        // Ban records (on the bundled resource) have no isBanned(), so the action always shows there.
+        $this->visible(fn (Model $record): bool => ! method_exists($record, 'isBanned') || $record->isBanned());
+
         $this->action(function (): void {
             $result = $this->process(static fn (Model $record): bool => static::unban($record));
 

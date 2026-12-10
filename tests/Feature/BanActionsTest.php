@@ -29,3 +29,15 @@ it('unbans a record directly when used on the host resource', function () {
 
     expect($user->fresh()->isBanned())->toBeFalse();
 });
+
+it('shows ban only for unbanned records and unban only for banned ones', function () {
+    $banned = User::create(['name' => 'Carol']);
+    $banned->ban();
+    $clean = User::create(['name' => 'Dave']);
+
+    Livewire::test(ListUsers::class)
+        ->assertTableActionHidden('ban', $banned)
+        ->assertTableActionVisible('unban', $banned)
+        ->assertTableActionVisible('ban', $clean)
+        ->assertTableActionHidden('unban', $clean);
+});
